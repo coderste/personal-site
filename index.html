@@ -1,48 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stephen Hinett - Software Developer</title>
-    <meta name="description"
-        content="Stephen Hinett is a Fullstack Developer based in Birmingham, UK. Proficient in Golang, PHP, and Laravel, Stephen builds robust web applications and enjoys contributing to open-source projects. Connect on LinkedIn.">
-    <meta name="keywords"
-        content="Stephen Hinett, Fullstack Developer, Golang, PHP, Laravel, Web Development, Birmingham, UK">
+    <meta name="theme-color" content="#11221c">
+    <title>Stephen Hinett — Senior Software Engineer</title>
+    <meta name="description" content="Stephen Hinett is a senior software engineer based in Birmingham, UK, working on APIs, backend services and integrations with PHP, Laravel and Go.">
     <meta name="author" content="Stephen Hinett">
-
-    <script src="https://kit.fontawesome.com/53b50afb0e.js" crossorigin="anonymous"></script>
-
-    <link
-        href='https://fonts.googleapis.com/css?family=IBM+Plex+Mono:200,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic'
-        rel='stylesheet' type='text/css'>
-
+    <link rel="canonical" href="https://stephenhinett.co.uk/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Stephen Hinett — Senior Software Engineer">
+    <meta property="og:description" content="Senior software engineer in Birmingham, UK, working on APIs, backend services and integrations.">
+    <meta property="og:url" content="https://stephenhinett.co.uk/">
+    <link rel="icon" href="./styles/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles/styles.css">
+    <script src="./styles/network.js" defer></script>
 </head>
+<body id="top">
+    <a class="skip-link" href="#intro">Skip to content</a>
 
-<body>
-    <div class="background-cover"></div>
-    <div class="container">
-        <h1>Hello, I'm <span class="name">Stephen</span></h1>
-        <h3>Software Developer</h2>
-            <p class="bio">I’m a Fullstack Developer based in Birmingham, UK who has a solid experience in producing and
-                managing robust web applications. My strength is utilizing languages such as Golang and PHP; I am also
-                well versed with Laravel framework that enables me to create efficient backend
-                solutions which are scalable.</p>
-            <p class="extra-bio">In my career, I have dealt with a diverse range of projects, from small business
-                websites to large-scale
-                enterprise applications. My love for technology drives me to continuously learn and adopt the latest
-                industry trends and best practices, ensuring that the solutions I deliver are both innovative and
-                reliable.</p>
+    <header class="masthead">
+        <canvas class="network" aria-hidden="true"></canvas>
+        <div class="site-header wrap">
+            <a class="wordmark" href="#top" aria-label="Stephen Hinett, home">sh<span aria-hidden="true">.</span></a>
+            <nav aria-label="Main navigation">
+                <a href="#experience">Experience</a>
+                <a href="https://www.linkedin.com/in/stephenhinett/">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/coderste">GitHub <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
 
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/stephenhinett/" class="social-link linkedin">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="http://github.com/coderste" class="social-link github">
-                    <i class="fab fa-github"></i>
-                </a>
+        <section class="hero wrap" id="intro" aria-labelledby="intro-heading" tabindex="-1">
+            <div class="hero-copy">
+                <p class="location"><span aria-hidden="true"></span>Birmingham, UK</p>
+                <h1 id="intro-heading">Stephen Hinett</h1>
+                <p class="hero-role">Senior Software Engineer</p>
+                <p class="intro">I build APIs, backend services and integrations, mainly with PHP, Laravel and Go. My work has ranged from making government services easier to use to connecting the systems behind fibre installations.</p>
+                <a class="experience-link" href="#experience">View experience <span aria-hidden="true">↓</span></a>
             </div>
-</body>
+            <button class="motion-toggle" type="button" hidden aria-label="Pause animation">Pause</button>
+        </section>
+    </header>
 
+    <main class="wrap" id="main">
+        <section class="experience" id="experience" aria-labelledby="experience-heading">
+            <div class="experience-heading">
+                <h2 id="experience-heading">Work experience</h2>
+                <a class="profile-link" href="https://www.linkedin.com/in/stephenhinett/">Full profile on LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <ol class="timeline" role="list">
+                <li class="timeline-item">
+                    <p class="date">Sep 2023 – Present</p>
+                    <div>
+                        <h3>CityFibre</h3>
+                        <p class="role">Senior Software Engineer</p>
+                        <p class="summary">Build APIs and Kafka integrations for fibre ordering and installations, supporting tens of thousands of confirmed appointments each month. I also built a self-service platform for publishing shared PHP packages.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <p class="date">Jan – Jul 2023</p>
+                    <div>
+                        <h3>Oqton</h3>
+                        <p class="role">Contract Software Engineer</p>
+                        <p class="summary">Helped migrate authentication to FusionAuth and data to PostgreSQL. Built WebSocket services for real-time features in customer-facing applications.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <p class="date">Aug 2020 – Jan 2023</p>
+                    <div>
+                        <h3>Ministry of Justice</h3>
+                        <p class="role">Software Developer · Office of the Public Guardian</p>
+                        <p class="summary">Improved accessibility and reporting in the deputy reporting service, modernised its PHP and Symfony codebase, and helped lay the groundwork for a Go service that supports serving court orders.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <p class="date">Sep 2018 – Aug 2020</p>
+                    <div>
+                        <h3>Sky Betting &amp; Gaming</h3>
+                        <p class="role">Software Engineer</p>
+                        <p class="summary">Built a GraphQL API in Go for game discovery across Sky Vegas, Sky Casino and Sky Bingo, handling tens of thousands of requests each month.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <p class="date">Apr 2017 – Sep 2018</p>
+                    <div>
+                        <h3>NEC Group</h3>
+                        <p class="role">Frontend Website Developer</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <p class="date">Nov 2015 – Mar 2017</p>
+                    <div>
+                        <h3>e4k Digital Agency</h3>
+                        <p class="role">Web Developer</p>
+                        <p class="summary">Built and maintained WordPress websites for clients.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer wrap">
+        <span>Stephen Hinett</span>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+</body>
 </html>
