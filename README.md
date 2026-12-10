@@ -4,15 +4,21 @@ A lightweight, responsive personal site. The homepage uses HTML and CSS, with op
 
 ## Preview locally
 
-With Bun 1.2.3 or later, run this from the repository root:
+With Bun 1.2.3 or later, install the Pot game's dependencies once from the repository root:
+
+```sh
+npm ci --prefix pot
+```
+
+Start the preview:
 
 ```sh
 bun run dev
 ```
 
-Open http://localhost:8000 and refresh after editing. The preview server has no dependencies to install.
+Open http://localhost:8000 for the homepage or http://localhost:8000/pot/ for the game. Vite applies game edits as you save. Refresh after editing the homepage. To use another port, run `PORT=8001 bun run dev`.
 
-If you prefer Python:
+For a homepage-only preview with Python:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
