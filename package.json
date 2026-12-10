@@ -1,0 +1,7 @@
+{
+  "name": "stephen-hinett-site",
+  "private": true,
+  "scripts": {
+    "dev": "bun dev-server.js"
+  }
+}

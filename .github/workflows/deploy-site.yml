@@ -40,6 +40,7 @@ jobs:
           # Copy landing page root
           cp -r index.html deploy/
           cp -r styles deploy/  # include any other static files you have
+          cp CNAME deploy/
 
           # Copy React app to /pot
           mkdir -p deploy/pot
@@ -50,6 +51,5 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./pot/dist
+          publish_dir: ./deploy
           publish_branch: gh-pages
-          destination_dir: pot
