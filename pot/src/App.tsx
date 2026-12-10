@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { ArrowRight, Check, Coins, Pencil, Plus, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, CircleHelp, Coins, Pencil, Plus, RotateCcw, X } from 'lucide-react';
 
 import './App.css';
 
@@ -37,6 +37,10 @@ export default function App() {
   const [bet, setBet] = useState('');
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editFields, setEditFields] = useState({ contributed: '', withdrawn: '', pot: '' });
+  const resetDialog = useRef<HTMLDialogElement>(null);
+  const setupHeading = useRef<HTMLHeadingElement>(null);
+  const rulesDialog = useRef<HTMLDialogElement>(null);
+  const rulesHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     try {
@@ -151,10 +155,11 @@ export default function App() {
   };
 
   const resetGame = () => {
-    if (confirm('Reset the game? All progress will be lost.')) {
-      setState(defaultState);
-      localStorage.removeItem('potGameState');
-    }
+    resetDialog.current?.close();
+    setState(defaultState);
+    setBet('');
+    setEditingIndex(null);
+    requestAnimationFrame(() => setupHeading.current?.focus());
   };
 
   const currentPlayer = state.players[state.currentTurn]?.name ?? '—';
@@ -170,9 +175,27 @@ export default function App() {
           </span>
           <span>Pot Game</span>
         </div>
-        {state.started && (
-          <button type="button" className="quiet-button" onClick={resetGame}>
+        {state.started ? (
+          <button
+            type="button"
+            className="quiet-button"
+            aria-haspopup="dialog"
+            onClick={() => resetDialog.current?.showModal()}
+          >
             <RotateCcw size={15} aria-hidden="true" /> Reset
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Game rules"
+            aria-haspopup="dialog"
+            onClick={() => {
+              rulesDialog.current?.showModal();
+              rulesHeading.current?.focus();
+            }}
+          >
+            <CircleHelp size={21} aria-hidden="true" />
           </button>
         )}
       </header>
@@ -183,7 +206,9 @@ export default function App() {
             <div className="setup-art" aria-hidden="true">
               <Coins size={40} strokeWidth={1.25} />
             </div>
-            <h1>Start a game</h1>
+            <h1 ref={setupHeading} tabIndex={-1}>
+              Start a game
+            </h1>
             <p>Everyone puts in £1 to open the pot.</p>
           </div>
 
@@ -427,6 +452,52 @@ export default function App() {
           </footer>
         </>
       )}
+      <dialog
+        ref={resetDialog}
+        className="game-dialog"
+        aria-labelledby="reset-title"
+        aria-describedby="reset-description"
+      >
+        <span className="reset-icon">
+          <RotateCcw size={21} aria-hidden="true" />
+        </span>
+        <h2 id="reset-title">Reset game?</h2>
+        <p id="reset-description">This will clear all players, rounds and balances for this game.</p>
+        <form method="dialog" className="reset-actions">
+          <button type="submit" className="button button-secondary" autoFocus>
+            Cancel
+          </button>
+          <button type="button" className="button reset-confirm" onClick={resetGame}>
+            Reset game
+          </button>
+        </form>
+      </dialog>
+      <dialog ref={rulesDialog} className="game-dialog rules-dialog" aria-labelledby="rules-title">
+        <h2 id="rules-title" ref={rulesHeading} tabIndex={-1}>
+          How to play
+        </h2>
+        <ol className="rules-list">
+          <li>
+            <strong>Set up the pot.</strong> Add at least two players in playing order. Everyone puts
+            in £1. The first player is the dealer, and the next player takes the first turn.
+          </li>
+          <li>
+            <strong>Place a bet.</strong> The current player can bet up to the amount in the pot.
+            Record the result with <strong>Win</strong> to pay out twice the bet, including the
+            original stake, or <strong>Lose</strong> to add the bet to the pot.
+          </li>
+          <li>
+            <strong>Move to the next round.</strong> Recording a result advances the dealer and
+            current turn. Tap <strong>New round</strong> to advance without recording a bet. Each new
+            round adds £1 per player to the pot.
+          </li>
+        </ol>
+        <form method="dialog" className="rules-actions">
+          <button type="submit" className="button button-primary">
+            Got it
+          </button>
+        </form>
+      </dialog>
     </div>
   );
 }

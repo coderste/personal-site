@@ -568,6 +568,101 @@ input:focus-visible {
   margin-top: 8px;
 }
 
+.game-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  border: 1px solid var(--field-stroke);
+  border-radius: 19px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 65px #0009;
+}
+
+.game-dialog::backdrop {
+  background: #050a08b8;
+}
+
+.reset-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #92584f;
+  border-radius: 11px;
+  background: #472924;
+  color: var(--loss);
+}
+
+.game-dialog h2 {
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.reset-icon + h2 {
+  margin-top: 13px;
+}
+
+.game-dialog p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.reset-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 19px;
+}
+
+.reset-confirm {
+  background: var(--loss);
+  color: #291612;
+}
+
+.rules-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 12px;
+  padding-left: 20px;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.rules-list li::marker {
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.rules-list strong {
+  color: var(--text);
+}
+
+.rules-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 19px;
+}
+
+.rules-actions button {
+  min-width: 96px;
+}
+
+@media (hover: hover) {
+  .reset-confirm:hover {
+    background: #ffd0ca;
+  }
+}
+
 @media (min-width: 640px) {
   .game-shell {
     border-inline: 1px solid var(--stroke);
